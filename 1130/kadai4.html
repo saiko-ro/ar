@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest Exploration</title>
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.6.0/dist/aframe-master.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/projapayuri/aframe-vr-kit@v0.4.0/vr-kit.js"></script>
+</head>
+<body>
+<a-scene>
+<a-sky color="#b9dce8"></a-sky>
+<a-entity
+    id="avatar"
+    gltf-model="robot.glb"
+    position="-10 1 0"
+    scale="0.3 0.3 0.3"
+    avatar="
+        view: third;
+        avatarDirection: 180;
+        walk: RobotArmature|Robot_Walking;
+        idle: RobotArmature|Robot_Wave;
+        cameraFollow: false;
+        moveSpeed: 3;
+    ">
+</a-entity>
+ 
+
+<a-entity
+            id="map"
+            gltf-model="Nature.glb"
+            position="0 0 0"
+            scale="50 50 50"
+            walkable>
+</a-entity>
+
+<a-sphere class="item" position="3 0 -7" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-5 0 -10" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="8 0 -12" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-12 0 5" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="15 0 8" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="10 0 18" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-18 0 -15" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="20 0 -5" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-8 0 20" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="0 0 25" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-22 0 10" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="25 0 15" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-15 0 -25" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="18 0 -22" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="5 0 12" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-25 0 -5" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="28 0 -15" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-5 0 30" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="22 0 28" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+<a-sphere class="item" position="-28 0 25" radius="0.4" color="#00ffff" ground="#map"></a-sphere>
+ 
+
+ 
+<script>
+    const avatar = document.getElementById("avatar");
+    const items = document.querySelectorAll(".item");
+    function checkItems() {
+        items.forEach(function(item) {
+            if (item.getAttribute("data-opened") === "true") {
+                return;
+            }
+            if (isNear(avatar, item, 2.5)) {
+                item.setAttribute("color", "gold");
+                item.setAttribute(
+                    "material",
+                    "emissive: gold; emissiveIntensity: 1"
+                );
+                item.setAttribute("scale", "1.5 1.5 1.5");
+                item.setAttribute("data-opened", "true");
+            }
+        });
+    }
+    setInterval(checkItems, 100);
+</script>
+ 
+</script>
+</body>
+</html>
+ 
